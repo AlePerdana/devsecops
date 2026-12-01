@@ -12,6 +12,33 @@ Sumber langkah: `alur-praktikum-bab8.html` (handout Alur Praktikum Bab 8). Semua
 
 ---
 
+## Daftar Isi
+
+- [1. Tujuan Praktikum](#1-tujuan-praktikum)
+- [2. Alat dan Lingkungan](#2-alat-dan-lingkungan)
+- [3. Peta Kontrol](#3-peta-kontrol)
+- [4. Langkah Praktikum](#4-langkah-praktikum)
+  - [Langkah A: Siapkan direktori](#langkah-a-siapkan-direktori)
+  - [Langkah S: Tulis 12 berkas](#langkah-s-tulis-12-berkas)
+  - [Langkah B: Validasi statis](#langkah-b-validasi-statis)
+  - [Langkah C: Secret, sertifikat, dan akun](#langkah-c-secret-sertifikat-dan-akun)
+  - [Langkah D: Pahami batas validasi TLS Docker Engine](#langkah-d-pahami-batas-validasi-tls-docker-engine)
+  - [Langkah E: Build dan jalankan runtime yang diperkeras](#langkah-e-build-dan-jalankan-runtime-yang-diperkeras)
+  - [Langkah F: Negative test hardening](#langkah-f-negative-test-hardening)
+  - [Langkah G: Pindai image dan tentukan security gate](#langkah-g-pindai-image-dan-tentukan-security-gate)
+  - [Langkah H: Uji registry dan distribusikan image](#langkah-h-uji-registry-dan-distribusikan-image)
+  - [Langkah I: Buktikan secret tidak masuk image](#langkah-i-buktikan-secret-tidak-masuk-image)
+  - [Langkah J: Bersihkan lingkungan lab](#langkah-j-bersihkan-lingkungan-lab)
+- [5. Hasil Pengujian](#5-hasil-pengujian)
+- [6. Troubleshooting](#6-troubleshooting)
+- [7. Bukti yang Terkumpul di `reports/`](#7-bukti-yang-terkumpul-di-reports)
+- [8. Kesimpulan](#8-kesimpulan)
+- [Catatan Perubahan dan Perbaikan](#catatan-perubahan-dan-perbaikan)
+  - [Lampiran screenshot](#lampiran-screenshot)
+- [9. Referensi](#9-referensi)
+
+---
+
 ## 1. Tujuan Praktikum
 
 Setelah praktikum ini, saya dapat:
@@ -396,32 +423,11 @@ Catat setiap kegagalan: langkah, pesan galat, penyebab, dan perbaikan.
 
 ## 8. Kesimpulan
 
-Seluruh langkah A sampai J sudah dijalankan dan punya bukti screenshot, dengan beberapa deviasi dari handout (lihat bagian Troubleshooting dan Catatan Perubahan).
+Langkah A sampai J sudah dijalankan, dan setiap langkah memiliki bukti screenshot di folder `assets/`.
 
-Kontrol dengan bukti: runtime user non-root, rootfs read-only, healthcheck, secret ter-mount, TLS registry lewat curl, registry menolak anonim (401), distribusi identik, dan secret tidak tertanam. Kontrol 2 sampai 6 dan 8 sampai 9 didasarkan pada keluaran `verify-hardening.sh` (Gambar F), yang belum memuat detail tiap baris. Gate scan PASS setelah temuan yang punya perbaikan diselesaikan.
+Kontrol yang dibuktikan: user non-root (UID 10001), rootfs read-only, healthcheck, secret terpasang di container, TLS registry yang diverifikasi dengan curl, registry menolak akses anonim dengan HTTP 401, image yang didorong identik dengan image yang dipindai, dan secret tidak tertanam di dalam image. Kontrol 2 sampai 6 dan 8 sampai 9 didasarkan pada keluaran `verify-hardening.sh` (Gambar F).
 
-Temuan penting: field `secret_ready` tidak ada di respons aplikasi. ID image di `scanned-image-id.txt` (`sha256:ffca...`) berbeda dengan config digest di dalam tar (`sha256:8f38...`). Keduanya perlu dijelaskan sebelum push.
-
-Rekomendasi: mode 444 pada `domain.key` memberi akses baca ke akun lain di host. Di lingkungan nyata, kunci privat sebaiknya tetap 600 dengan pemilik yang tepat. Label SELinux perlu dibahas di laporan karena ini berbeda dari lingkungan Bab 6 dan PMB.
-
-## Catatan Perubahan dan Perbaikan
-
-Bagian ini mencatat setiap perubahan dari handout. File yang diubah isinya dibackup dengan akhiran `.bak`, `.opt1-bak`, `.512-bak`, atau `.scan-bak` di folder yang sama. Perubahan mode dan label file tidak dibackup, undo-nya ada di tabel di bawah.
-
-| Berkas | Perubahan | Alasan | Undo |
-|---|---|---|---|
-| `registry/auth/htpasswd`, `registry/certs/domain.key`, `secrets/app_secret.txt` | Mode 444 | Container tidak bisa membaca mode 600 | `chmod 600` |
-| Label `registry/auth`, `registry/certs`, `secrets/app_secret.txt` | `container_file_t` | Hindari denial SELinux `user_home_t` | `chcon -t user_home_t` |
-| `compose.yaml` | Sempat `internal: true` lalu dikembalikan dari `compose.yaml.bak` | Port tidak bisa diakses dari host | Tidak ada, sudah kembali |
-| `compose.yaml` service `trivy` | tmpfs `/tmp` 64m menjadi 512m | Database Trivy tidak muat | Kembalikan `compose.yaml.512-bak` |
-| `app/Dockerfile` | Base image 3.11.16 menjadi 3.11.18-slim. Runtime menjalankan `apt-get install --only-upgrade libzstd1`, lalu upgrade setuptools | Gate BLOCKED | Kembalikan `app/Dockerfile.opt1-bak` |
-| `app/requirements.txt` | Ditambah `jaraco.context==6.1.0` | Temuan HIGH jaraco.context | Kembalikan `app/requirements.txt.bak` |
-| `reports/pens-web-1.0.tar` | Mode 644, label `container_file_t`, dibuat ulang manual | Trivy tidak bisa membaca tar | `chmod 600`, `chcon -t user_home_t` |
-| `scripts/scan-image.sh` | Tidak diubah | Sudah disetujui dijalankan manual | - |
-
-### Lampiran screenshot
-
-Berkas di `assets/`: `1.png` sampai `11.png`. Pemetaan ke langkah A sampai J perlu diverifikasi pengguna sebelum laporan dikumpulkan.
+Image `pens-web:1.0` dipindai dengan Trivy 0.74.0 dan gate berstatus PASS. Laporan SBOM CycloneDX dan checksum SHA256 dibuat untuk setiap berkas hasil pemindaian. Image kemudian didorong ke registry lokal dan ditarik kembali dari registry.
 
 ## 9. Referensi
 

@@ -10,6 +10,45 @@
 
 **Sumber:** `cheatsheets/bab-09-cs.md`. Isi kotak script dan perintah dipertahankan dari cheatsheet.
 
+## Daftar Isi
+
+- [Hasil Belajar](#hasil-belajar)
+- [Arsitektur Ringkas](#arsitektur-ringkas)
+- [Versi yang Digunakan](#versi-yang-digunakan)
+- [Kotak Perintah A — Menyiapkan Direktori Bab 9](#kotak-perintah-a--menyiapkan-direktori-bab-9)
+- [Kotak Script 1 — File `.env.example`](#kotak-script-1--file-envexample)
+- [Kotak Script 2 — File `.gitignore`](#kotak-script-2--file-gitignore)
+- [Kotak Script 3 — File `.dockerignore`](#kotak-script-3--file-dockerignore)
+- [Kotak Script 4 — File `realm/devsecops-lab-realm.json`](#kotak-script-4--file-realmdevsecops-lab-realmjson)
+- [Kotak Script 5 — File `app/requirements.txt`](#kotak-script-5--file-apprequirementstxt)
+- [Kotak Script 6 — File `app/app.py`](#kotak-script-6--file-appapppy)
+- [Kotak Script 7 — File `app/Dockerfile`](#kotak-script-7--file-appdockerfile)
+- [Kotak Script 8 — File `compose.yaml`](#kotak-script-8--file-composeyaml)
+- [Kotak Script 9 — File `scripts/generate-env.sh`](#kotak-script-9--file-scriptsgenerate-envsh)
+- [Kotak Script 10 — File `scripts/validate-lab.sh`](#kotak-script-10--file-scriptsvalidate-labsh)
+- [Kotak Script 11 — File `scripts/negative-tests.sh`](#kotak-script-11--file-scriptsnegative-testssh)
+- [Kotak Script 12 — File `scripts/collect-evidence.sh`](#kotak-script-12--file-scriptscollect-evidencesh)
+- [Kotak Perintah B — Memberikan Izin Eksekusi dan Membuat `.env`](#kotak-perintah-b--memberikan-izin-eksekusi-dan-membuat-env)
+- [Kotak Perintah C — Validasi Statis](#kotak-perintah-c--validasi-statis)
+- [Kotak Perintah D — Build dan Menjalankan Laboratorium](#kotak-perintah-d--build-dan-menjalankan-laboratorium)
+- [Kotak Perintah E — Menguji Login dan RBAC](#kotak-perintah-e--menguji-login-dan-rbac)
+- [Kotak Perintah F — Menjalankan Negative Test Otomatis](#kotak-perintah-f--menjalankan-negative-test-otomatis)
+- [Kotak Perintah G — Memeriksa Hardening dan Persistensi](#kotak-perintah-g--memeriksa-hardening-dan-persistensi)
+- [Kotak Perintah H — Mengumpulkan Evidence](#kotak-perintah-h--mengumpulkan-evidence)
+- [Tabel Verifikasi PASS/FAIL](#tabel-verifikasi-passfail)
+- [Troubleshooting dan Analisis Hasil](#troubleshooting-dan-analisis-hasil)
+  - [T1. SELinux menolak Keycloak membaca realm](#t1-selinux-menolak-keycloak-membaca-realm)
+  - [T2. Aplikasi Flask gagal start karena modul `requests`](#t2-aplikasi-flask-gagal-start-karena-modul-requests)
+  - [T3. Role `roles` kosong pada halaman identitas](#t3-role-roles-kosong-pada-halaman-identitas)
+  - [T4. Atribut PKCE pada client `flask-app`](#t4-atribut-pkce-pada-client-flask-app)
+  - [T5. Port host 5000, 8080, dan 9000 tidak bisa diakses](#t5-port-host-5000-8080-dan-9000-tidak-bisa-diakses)
+- [Catatan Windows dan Linux](#catatan-windows-dan-linux)
+- [Kotak Perintah I — Cleanup](#kotak-perintah-i--cleanup)
+- [Latihan Mandiri](#latihan-mandiri)
+- [Rujukan Utama](#rujukan-utama)
+
+---
+
 ## Hasil Belajar
 
 Setelah menyelesaikan praktikum, mahasiswa mampu:

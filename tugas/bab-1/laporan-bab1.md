@@ -8,6 +8,40 @@
 
 > **Disclaimer penggunaan AI.** Laporan praktikum ini disusun dengan bantuan kecerdasan buatan (AI) yang difungsikan sebagai alat dokumentasi. AI digunakan untuk merapikan catatan praktikum, menyusun struktur dan alur penulisan laporan, serta menyunting tata bahasa. Seluruh pelaksanaan praktikum, pengambilan bukti berupa screenshot, verifikasi keluaran perintah, dan pengambilan kesimpulan tetap dilakukan secara mandiri oleh saya.
 
+## Daftar Isi
+
+- [1. Tujuan Praktikum](#1-tujuan-praktikum)
+- [2. Dasar Teori Singkat](#2-dasar-teori-singkat)
+  - [2.1 Transformasi Digital dan Pergeseran Peran TI](#21-transformasi-digital-dan-pergeseran-peran-ti)
+  - [2.2 Kerangka dan Komponen Enterprise Architecture](#22-kerangka-dan-komponen-enterprise-architecture)
+  - [2.3 Evolusi Arsitektur Perangkat Lunak dan Metodologi Pengembangan](#23-evolusi-arsitektur-perangkat-lunak-dan-metodologi-pengembangan)
+  - [2.4 DevOps vs DevSecOps](#24-devops-vs-devsecops)
+  - [2.5 Arsitektur Microservices dan Tantangan Operasionalnya](#25-arsitektur-microservices-dan-tantangan-operasionalnya)
+  - [2.6 Penerapan Praktik dan Tugas Pembelajaran](#26-penerapan-praktik-dan-tugas-pembelajaran)
+  - [2.7 Pengalaman dan Tantangan Pengembang di Dunia Nyata](#27-pengalaman-dan-tantangan-pengembang-di-dunia-nyata)
+  - [2.8 Ringkasan Konsep dan Kerangka Kerja](#28-ringkasan-konsep-dan-kerangka-kerja)
+  - [2.9 Kesimpulan Landasan Teori](#29-kesimpulan-landasan-teori)
+- [3. Alat dan Lingkungan](#3-alat-dan-lingkungan)
+- [4. Langkah Praktikum](#4-langkah-praktikum)
+  - [4.1 Membuat Struktur Direktori Kerja](#41-membuat-struktur-direktori-kerja)
+  - [4.2 Merekam Versi Komponen (Baseline)](#42-merekam-versi-komponen-baseline)
+  - [4.3 Memeriksa Mekanisme Keamanan Docker](#43-memeriksa-mekanisme-keamanan-docker)
+- [5. Hasil Pengujian](#5-hasil-pengujian)
+  - [5.1 Rekaman Baseline](#51-rekaman-baseline)
+  - [5.2 Mekanisme Keamanan Host](#52-mekanisme-keamanan-host)
+  - [5.3 Struktur Direktori Kerja](#53-struktur-direktori-kerja)
+- [6. Threat Statement](#6-threat-statement)
+- [7. Analisis](#7-analisis)
+  - [7.1 Pembahasan Baseline](#71-pembahasan-baseline)
+  - [7.2 Analisis Hasil](#72-analisis-hasil)
+  - [7.3 Troubleshooting](#73-troubleshooting)
+  - [7.4 Evaluasi dan Latihan Mandiri](#74-evaluasi-dan-latihan-mandiri)
+- [8. Tindak Lanjut](#8-tindak-lanjut)
+- [9. Kesimpulan](#9-kesimpulan)
+- [10. Referensi](#10-referensi)
+
+---
+
 ## 1. Tujuan Praktikum
 
 1. Menyiapkan direktori kerja (*workspace*) tunggal sebagai lokasi seluruh eksperimen DevSecOps.

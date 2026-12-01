@@ -8,6 +8,51 @@
 
 > **Disclaimer penggunaan AI.** Laporan praktikum ini disusun dengan bantuan kecerdasan buatan (AI) yang difungsikan sebagai alat dokumentasi. AI digunakan untuk merapikan catatan praktikum, menyusun struktur dan alur penulisan laporan, serta menyunting tata bahasa. Seluruh pelaksanaan praktikum, pengambilan bukti berupa screenshot, verifikasi keluaran perintah, dan pengambilan kesimpulan tetap dilakukan secara mandiri oleh saya.
 
+## Daftar Isi
+
+- [1. Tujuan Praktikum](#1-tujuan-praktikum)
+- [2. Dasar Teori Singkat](#2-dasar-teori-singkat)
+  - [2.1 Konsep Event-Driven](#21-konsep-event-driven)
+  - [2.2 Arsitektur Apache vs Nginx](#22-arsitektur-apache-vs-nginx)
+  - [2.3 Peta Konsep HTTP Routing & Trusted Header](#23-peta-konsep-http-routing--trusted-header)
+  - [2.4 Peta Konsep TLS Dua Opsi](#24-peta-konsep-tls-dua-opsi)
+  - [2.5 Peta Konsep Penyimpanan Private Key](#25-peta-konsep-penyimpanan-private-key)
+  - [2.6 Peta Konsep Liveness vs Readiness](#26-peta-konsep-liveness-vs-readiness)
+  - [2.7 Peta Konsep Governance / Config as Code](#27-peta-konsep-governance--config-as-code)
+- [3. Alat dan Lingkungan](#3-alat-dan-lingkungan)
+- [4. Langkah Praktikum](#4-langkah-praktikum)
+  - [4.1 Direktori Kerja](#41-direktori-kerja)
+  - [4.2 Sertifikat TLS Laboratorium](#42-sertifikat-tls-laboratorium)
+  - [4.3 File compose.yaml](#43-file-composeyaml)
+  - [4.4 File nginx/conf/default.conf](#44-file-nginxconfdefaultconf)
+  - [4.5 File apache/sites/index.html](#45-file-apachesitesindexhtml)
+  - [4.6 File app/requirements.txt](#46-file-apprequirementstxt)
+  - [4.7 File app/app.py](#47-file-appapppy)
+  - [4.8 File app/Dockerfile](#48-file-appdockerfile)
+  - [4.9 Validasi](#49-validasi)
+  - [4.10 Build dan Menjalankan Stack](#410-build-dan-menjalankan-stack)
+  - [4.11 Pengujian Cepat](#411-pengujian-cepat)
+  - [4.12 Pemeriksaan Isolasi](#412-pemeriksaan-isolasi)
+  - [4.13 Log](#413-log)
+  - [4.14 Cleanup](#414-cleanup)
+- [5. Hasil Pengujian](#5-hasil-pengujian)
+  - [5.1 Status Service dan Log Awal](#51-status-service-dan-log-awal)
+  - [5.2 Hasil Pengujian Endpoint dan TLS](#52-hasil-pengujian-endpoint-dan-tls)
+  - [5.3 Pemeriksaan Isolasi dan Logging](#53-pemeriksaan-isolasi-dan-logging)
+  - [5.4 Checklist Hasil](#54-checklist-hasil)
+  - [5.5 Prinsip Troubleshooting](#55-prinsip-troubleshooting)
+- [6. Threat Statement](#6-threat-statement)
+- [7. Analisis](#7-analisis)
+  - [7.1 Masalah yang Muncul dan Cara Mendiagnosisnya](#71-masalah-yang-muncul-dan-cara-mendiagnosisnya)
+  - [7.2 Risiko Keamanan atau Operasional yang Relevan](#72-risiko-keamanan-atau-operasional-yang-relevan)
+  - [7.3 Rekomendasi Perbaikan untuk Production-like Environment](#73-rekomendasi-perbaikan-untuk-production-like-environment)
+  - [7.4 Evaluasi dan Latihan Mandiri](#74-evaluasi-dan-latihan-mandiri)
+- [8. Tindak Lanjut](#8-tindak-lanjut)
+- [9. Kesimpulan](#9-kesimpulan)
+- [10. Referensi](#10-referensi)
+
+---
+
 ## 1. Tujuan Praktikum
 
 1. Menjalankan Apache dan Nginx sebagai web server container dengan konfigurasi custom melalui Docker Compose.

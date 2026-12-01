@@ -8,6 +8,46 @@
 
 > **Disclaimer penggunaan AI.** Laporan praktikum ini disusun dengan bantuan kecerdasan buatan (AI) yang difungsikan sebagai alat dokumentasi. AI digunakan untuk merapikan catatan praktikum, menyusun struktur dan alur penulisan laporan, serta menyunting tata bahasa. Seluruh pelaksanaan praktikum, pengambilan bukti berupa screenshot, verifikasi keluaran perintah, dan pengambilan kesimpulan tetap dilakukan secara mandiri oleh saya.
 
+## Daftar Isi
+
+- [1. Tujuan Praktikum](#1-tujuan-praktikum)
+- [2. Dasar Teori Singkat](#2-dasar-teori-singkat)
+- [3. Alat dan Lingkungan](#3-alat-dan-lingkungan)
+- [4. Langkah Praktikum](#4-langkah-praktikum)
+  - [4.1 Menyiapkan Direktori Kerja](#41-menyiapkan-direktori-kerja)
+  - [4.2 File `.env.example`](#42-file-envexample)
+  - [4.3 File `.gitignore`](#43-file-gitignore)
+  - [4.4 File `compose.yaml`](#44-file-composeyaml)
+  - [4.5 File `init/01-schema.sql`](#45-file-init01-schemasql)
+  - [4.6 File `pgadmin/servers.json`](#46-file-pgadminserversjson)
+  - [4.7 File `scripts/backup.sh`](#47-file-scriptsbackupsh)
+  - [4.8 File `scripts/restore-test.sh`](#48-file-scriptsrestore-testsh)
+  - [4.9 Permission dan Validasi](#49-permission-dan-validasi)
+  - [4.10 Menjalankan Stack](#410-menjalankan-stack)
+  - [4.11 Uji Schema dan Data Awal](#411-uji-schema-dan-data-awal)
+  - [4.12 Uji Persistensi Volume](#412-uji-persistensi-volume)
+  - [4.13 Backup](#413-backup)
+  - [4.14 Restore Test](#414-restore-test)
+  - [4.15 Monitoring Dasar](#415-monitoring-dasar)
+  - [4.16 Cleanup](#416-cleanup)
+- [5. Hasil Pengujian](#5-hasil-pengujian)
+  - [5.1 Status Service dan Kesiapan Koneksi](#51-status-service-dan-kesiapan-koneksi)
+  - [5.2 Hasil Uji Schema, Data, dan Persistensi](#52-hasil-uji-schema-data-dan-persistensi)
+  - [5.3 Hasil Backup dan Restore](#53-hasil-backup-dan-restore)
+  - [5.4 Checklist Hasil](#54-checklist-hasil)
+  - [5.5 Prinsip Troubleshooting](#55-prinsip-troubleshooting)
+- [6. Threat Statement](#6-threat-statement)
+- [7. Analisis](#7-analisis)
+  - [7.1 Masalah yang Muncul dan Cara Mendiagnosisnya](#71-masalah-yang-muncul-dan-cara-mendiagnosisnya)
+  - [7.2 Risiko Keamanan atau Operasional yang Relevan](#72-risiko-keamanan-atau-operasional-yang-relevan)
+  - [7.3 Rekomendasi Perbaikan untuk Production-like Environment](#73-rekomendasi-perbaikan-untuk-production-like-environment)
+  - [7.4 Evaluasi dan Latihan Mandiri](#74-evaluasi-dan-latihan-mandiri)
+- [8. Tindak Lanjut](#8-tindak-lanjut)
+- [9. Kesimpulan](#9-kesimpulan)
+- [10. Referensi](#10-referensi)
+
+---
+
 ## 1. Tujuan Praktikum
 
 1. Menjalankan PostgreSQL dengan konfigurasi berbasis environment variable dan volume persisten.

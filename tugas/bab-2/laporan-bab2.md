@@ -8,6 +8,34 @@
 
 > **Disclaimer penggunaan AI.** Laporan praktikum ini disusun dengan bantuan kecerdasan buatan (AI) yang difungsikan sebagai alat dokumentasi. AI digunakan untuk merapikan catatan praktikum, menyusun struktur dan alur penulisan laporan, serta menyunting tata bahasa. Seluruh pelaksanaan praktikum, pengambilan bukti berupa screenshot, verifikasi keluaran perintah, dan pengambilan kesimpulan tetap dilakukan secara mandiri oleh saya.
 
+## Daftar Isi
+
+- [1. Tujuan Praktikum](#1-tujuan-praktikum)
+- [2. Dasar Teori Singkat](#2-dasar-teori-singkat)
+- [3. Alat dan Lingkungan](#3-alat-dan-lingkungan)
+- [4. Langkah Praktikum](#4-langkah-praktikum)
+  - [4.1 Menyiapkan Direktori Kerja](#41-menyiapkan-direktori-kerja)
+  - [4.2 Praktikum 1 — Instalasi Docker Engine Ubuntu](#42-praktikum-1--instalasi-docker-engine-ubuntu)
+  - [4.3 Praktikum 2 — Container Nginx dan Ubuntu Interaktif](#43-praktikum-2--container-nginx-dan-ubuntu-interaktif)
+  - [4.4 Praktikum 3 — Dockerfile Custom Web Statis](#44-praktikum-3--dockerfile-custom-web-statis)
+- [5. Hasil Pengujian](#5-hasil-pengujian)
+  - [5.1 Checklist Hasil](#51-checklist-hasil)
+  - [5.2 Ringkasan Hasil per Praktikum](#52-ringkasan-hasil-per-praktikum)
+  - [5.3 Prinsip Troubleshooting](#53-prinsip-troubleshooting)
+- [6. Threat Statement](#6-threat-statement)
+- [7. Analisis](#7-analisis)
+  - [7.1 Masalah yang Muncul dan Cara Mendiagnosisnya](#71-masalah-yang-muncul-dan-cara-mendiagnosisnya)
+  - [7.2 Risiko Keamanan atau Operasional yang Relevan](#72-risiko-keamanan-atau-operasional-yang-relevan)
+  - [7.3 Rekomendasi Perbaikan untuk Production-like Environment](#73-rekomendasi-perbaikan-untuk-production-like-environment)
+  - [7.4 Evaluasi dan Latihan Mandiri](#74-evaluasi-dan-latihan-mandiri)
+- [8. Tindak Lanjut](#8-tindak-lanjut)
+  - [8.1 Troubleshooting dan Analisis Hasil](#81-troubleshooting-dan-analisis-hasil)
+  - [8.2 Tindak Lanjut](#82-tindak-lanjut)
+- [9. Kesimpulan](#9-kesimpulan)
+- [10. Referensi](#10-referensi)
+
+---
+
 ## 1. Tujuan Praktikum
 
 1. Menjelaskan perbedaan virtual machine dan container dari sisi isolasi, ukuran, startup time, dan overhead.

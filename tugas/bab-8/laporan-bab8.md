@@ -8,6 +8,43 @@
 
 > **Penggunaan AI.** Praktikum ini dijalankan dengan bantuan AI untuk eksekusi perintah, pencatatan output, penyusunan dokumentasi, dan analisis.
 
+## Daftar Isi
+
+- [Kotak Perintah A — Menyiapkan Direktori Bab 8](#kotak-perintah-a--menyiapkan-direktori-bab-8)
+- [Kotak Script 1 — File `.env.example`](#kotak-script-1--file-envexample)
+- [Kotak Script 2 — File `.gitignore`](#kotak-script-2--file-gitignore)
+- [Kotak Script 3 — File `.dockerignore`](#kotak-script-3--file-dockerignore)
+- [Kotak Script 4 — File `app/requirements.txt`](#kotak-script-4--file-apprequirementstxt)
+- [Kotak Script 5 — File `app/app.py`](#kotak-script-5--file-appapppy)
+- [Kotak Script 6 — File `app/Dockerfile`](#kotak-script-6--file-appdockerfile)
+- [Kotak Script 7 — File `secrets/app_secret.txt.example`](#kotak-script-7--file-secretsapp_secrettxtexample)
+- [Kotak Script 8 — File `compose.yaml`](#kotak-script-8--file-composeyaml)
+- [Kotak Script 9 — File `scripts/generate-registry-assets.sh`](#kotak-script-9--file-scriptsgenerate-registry-assetssh)
+- [Kotak Script 10 — File `scripts/scan-image.sh`](#kotak-script-10--file-scriptsscan-imagesh)
+- [Kotak Script 11 — File `scripts/push-registry.sh`](#kotak-script-11--file-scriptspush-registrysh)
+- [Kotak Script 12 — File `scripts/verify-hardening.sh`](#kotak-script-12--file-scriptsverify-hardeningsh)
+- [Kotak Perintah B — Izin Eksekusi dan Validasi Statis](#kotak-perintah-b--izin-eksekusi-dan-validasi-statis)
+- [Kotak Perintah C — Membuat Secret, Sertifikat, dan Akun Registry](#kotak-perintah-c--membuat-secret-sertifikat-dan-akun-registry)
+- [Kotak Perintah D — Memercayai CA Registry pada Docker Engine](#kotak-perintah-d--memercayai-ca-registry-pada-docker-engine)
+- [Kotak Perintah E — Build dan Menjalankan Runtime yang Diperkeras](#kotak-perintah-e--build-dan-menjalankan-runtime-yang-diperkeras)
+- [Kotak Perintah F — Menjalankan Negative Test Hardening](#kotak-perintah-f--menjalankan-negative-test-hardening)
+- [Kotak Perintah G — Trivy, SBOM, dan Security Gate](#kotak-perintah-g--trivy-sbom-dan-security-gate)
+- [Kotak Perintah H — Menguji dan Mengisi Private Registry](#kotak-perintah-h--menguji-dan-mengisi-private-registry)
+- [Kotak Perintah I — Membuktikan Secret Tidak Masuk Image](#kotak-perintah-i--membuktikan-secret-tidak-masuk-image)
+- [Kotak Perintah J — Cleanup](#kotak-perintah-j--cleanup)
+- [Troubleshooting Tambahan dan Pengujian Ulang](#troubleshooting-tambahan-dan-pengujian-ulang)
+  - [1. Akses Secret dan Aset Registry](#1-akses-secret-dan-aset-registry)
+  - [2. Port Host dan Ruang Sementara Scanner](#2-port-host-dan-ruang-sementara-scanner)
+  - [3. Remediasi Temuan HIGH](#3-remediasi-temuan-high)
+  - [4. Verifikasi Akhir dan Distribusi Image](#4-verifikasi-akhir-dan-distribusi-image)
+  - [5. Cleanup Setelah Pengujian Selesai](#5-cleanup-setelah-pengujian-selesai)
+- [Rekap Hasil Setelah Troubleshooting](#rekap-hasil-setelah-troubleshooting)
+- [Evaluasi dan Latihan Mandiri](#evaluasi-dan-latihan-mandiri)
+- [Referensi](#referensi)
+- [Kesimpulan](#kesimpulan)
+
+---
+
 ## Kotak Perintah A — Menyiapkan Direktori Bab 8
 
 ```bash

@@ -8,6 +8,33 @@
 
 > **Disclaimer penggunaan AI.** Laporan praktikum ini disusun dengan bantuan kecerdasan buatan (AI) yang difungsikan sebagai alat dokumentasi. AI digunakan untuk merapikan catatan praktikum, menyusun struktur dan alur penulisan laporan, serta menyunting tata bahasa. Seluruh pelaksanaan praktikum, pengambilan bukti berupa screenshot, verifikasi keluaran perintah, dan pengambilan kesimpulan tetap dilakukan secara mandiri oleh saya.
 
+## Daftar Isi
+
+- [1. Tujuan Praktikum](#1-tujuan-praktikum)
+- [2. Dasar Teori Singkat](#2-dasar-teori-singkat)
+- [3. Alat dan Lingkungan](#3-alat-dan-lingkungan)
+- [4. Langkah Praktikum](#4-langkah-praktikum)
+  - [4.1 Menyiapkan Direktori Kerja](#41-menyiapkan-direktori-kerja)
+  - [4.2 Menulis Model Aplikasi pada `compose.yaml`](#42-menulis-model-aplikasi-pada-composeyaml)
+  - [4.3 Validasi dan Menjalankan Stack](#43-validasi-dan-menjalankan-stack)
+  - [4.4 Menghentikan dan Membersihkan Lingkungan](#44-menghentikan-dan-membersihkan-lingkungan)
+- [5. Hasil Pengujian](#5-hasil-pengujian)
+  - [5.1 Status Service Berjalan](#51-status-service-berjalan)
+  - [5.2 Hasil Pengujian Endpoint](#52-hasil-pengujian-endpoint)
+  - [5.3 Cuplikan Log/Query yang Membuktikan Sistem Bekerja](#53-cuplikan-logquery-yang-membuktikan-sistem-bekerja)
+  - [5.4 Prinsip Troubleshooting](#54-prinsip-troubleshooting)
+- [6. Threat Statement](#6-threat-statement)
+- [7. Analisis](#7-analisis)
+  - [7.1 Masalah yang Muncul dan Cara Mendiagnosisnya](#71-masalah-yang-muncul-dan-cara-mendiagnosisnya)
+  - [7.2 Risiko Keamanan atau Operasional yang Relevan](#72-risiko-keamanan-atau-operasional-yang-relevan)
+  - [7.3 Rekomendasi Perbaikan untuk Production-like Environment](#73-rekomendasi-perbaikan-untuk-production-like-environment)
+  - [7.4 Evaluasi dan Latihan Mandiri](#74-evaluasi-dan-latihan-mandiri)
+- [8. Tindak Lanjut](#8-tindak-lanjut)
+- [9. Kesimpulan](#9-kesimpulan)
+- [10. Referensi](#10-referensi)
+
+---
+
 ## 1. Tujuan Praktikum
 
 1. Membuat user-defined bridge network dan membuktikan resolusi nama antar container.
