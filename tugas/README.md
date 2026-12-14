@@ -24,4 +24,4 @@
 
 | Proyek | Keterangan | Tautan |
 |---|---|---|
-| Kelompok 3, Axon Sales | Proyek DevOps kelompok | [Kelompok3-axon_sales/README.md](Kelompok3-axon_sales/README.md) |
+| Kelompok 3, Axon Sales | Proyek DevOps kelompok | [Kelompok3-axon_sales/README.md](Kelompok3-axon_sales/README.md) / [Link Video](https://youtu.be/nyQfOZI-R-w) |
